@@ -1,11 +1,11 @@
-FROM ghcr.io/dockhippie/temurin:18-amd64@sha256:159fe1f4a11dc0be5eef77dd2727093f25047f4bf85725ca19ace7e3aa02be2c AS build
+FROM ghcr.io/dockhippie/temurin:18-amd64@sha256:e940576e5fc99f5d7971659ea6c83df785c48236d1803d62e5a3db44c8a53339 AS build
 
 # renovate: datasource=github-releases depName=itzg/rcon-cli
 ENV RCONCLI_VERSION=1.4.8
 
 RUN curl -sSLo - "https://github.com/itzg/rcon-cli/releases/download/${RCONCLI_VERSION}/rcon-cli_${RCONCLI_VERSION}_linux_amd64.tar.gz" | tar -xvz -C /tmp
 
-FROM ghcr.io/dockhippie/temurin:18-amd64@sha256:159fe1f4a11dc0be5eef77dd2727093f25047f4bf85725ca19ace7e3aa02be2c
+FROM ghcr.io/dockhippie/temurin:18-amd64@sha256:e940576e5fc99f5d7971659ea6c83df785c48236d1803d62e5a3db44c8a53339
 
 VOLUME ["/var/lib/minecraft", "/etc/minecraft/override"]
 EXPOSE 25565 25575
